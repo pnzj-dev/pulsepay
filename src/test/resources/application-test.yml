@@ -1,0 +1,21 @@
+spring:
+  datasource:
+    url: jdbc:tc:postgresql:16-alpine:///pulsepay_test
+    driver-class-name: org.testcontainers.jdbc.ContainerDatabaseDriver
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: false
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+  sql:
+    init:
+      mode: never
+
+stripe:
+  secret-key: sk_test_dummy
+  webhook-secret: whsec_dummy
+
+logging:
+  level:
+    org.testcontainers: INFO
+    com.pulsepay: DEBUG

@@ -1,0 +1,31 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/pulsepay
+    username: pulsepay
+    password: pulsepay
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+
+stripe:
+  secret-key: ${STRIPE_SECRET_KEY:sk_test_placeholder}
+  webhook-secret: ${STRIPE_WEBHOOK_SECRET:whsec_placeholder}
+
+server:
+  port: 8080
+
+logging:
+  level:
+    com.pulsepay: DEBUG
+    org.springframework.security: INFO
+
+gg:
+  jte:
+    development-mode: true
+    production-profile-name: prod
+    template-location: src/main/jte
